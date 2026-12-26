@@ -4,4 +4,4 @@ TEXT = "I didn't die, I resigned: after ten days of 'the neighbour will water yo
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT)
+    f.write(TEXT.strip())
