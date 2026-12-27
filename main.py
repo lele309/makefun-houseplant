@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-TEXT = "I didn't die of thirst; I died of embarrassment after your neighbour watered me with leftover soup and called me 'the green one' all week."
+LINE = "I didn't die of thirst; I died of embarrassment after your neighbour watered me with leftover soup and called me 'the green one' all week."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT.strip())
+out_dir = Path("/output")
+out_dir.mkdir(parents=True, exist_ok=True)
+(out_dir / "entry.txt").write_text(LINE.strip(), encoding="utf-8")
